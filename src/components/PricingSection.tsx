@@ -9,7 +9,7 @@ interface PricingSectionProps {
 }
 
 export function PricingSection({ onOpenDownload }: PricingSectionProps) {
-  const [mobileTier, setMobileTier] = useState<'free' | '10rb' | '20rb'>('20rb');
+  const [mobileTier, setMobileTier] = useState<'free' | '10rb' | '20rb' | 'custom'>('20rb');
 
   return (
     <section className="bg-[#F8F8F6] py-10 sm:py-24">
@@ -49,17 +49,18 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
           ))}
         </div>
 
-        {/* Mobile-only 3-Tab Package Selector */}
+        {/* Mobile-only 4-Tab Package Selector */}
         <div
           role="tablist"
           aria-label="Pilih paket saldo token"
-          className="mt-5 grid grid-cols-3 gap-1 rounded-xl border border-slate-200/80 bg-white p-1 lg:hidden"
+          className="mt-5 grid grid-cols-4 gap-1 rounded-xl border border-slate-200/80 bg-white p-1 md:hidden"
         >
           {(
             [
               { id: 'free', label: 'Gratis' },
-              { id: '10rb', label: 'Rp 10rb' },
-              { id: '20rb', label: 'Rp 20rb ★' },
+              { id: '10rb', label: '10rb' },
+              { id: '20rb', label: '20rb ★' },
+              { id: 'custom', label: 'Custom' },
             ] as const
           ).map((tab) => {
             const active = mobileTier === tab.id;
@@ -87,19 +88,19 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
           })}
         </div>
 
-        {/* 3 Elevated White Cards */}
+        {/* 4 Elevated White Cards */}
         <Reveal delay={0.05}>
-          <div className="mt-4 grid gap-6 sm:mt-10 lg:grid-cols-3">
+          <div className="mt-4 grid gap-5 sm:mt-10 md:grid-cols-2 lg:grid-cols-4">
             {/* Tier 1: Free */}
             <motion.div
               whileHover={{ y: -3 }}
               transition={SPRING_SNAPPY}
               className={`${
                 mobileTier === 'free' ? 'flex' : 'hidden'
-              } flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-7 lg:flex`}
+              } min-w-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-6 md:flex`}
             >
               <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-500 uppercase">Coba Gratis</span>
                   <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#059669]">
                     Nol Risiko
@@ -107,7 +108,7 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
                 </div>
 
                 <div className="mt-3.5 flex items-baseline gap-1.5 sm:mt-4">
-                  <span className="font-mono text-3xl font-extrabold text-slate-900 tabular-nums">
+                  <span className="font-mono text-2xl font-extrabold text-slate-900 tabular-nums xl:text-3xl">
                     Rp 0
                   </span>
                   <span className="text-xs text-slate-500">dapat 10 token awal</span>
@@ -137,10 +138,10 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={onOpenDownload}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:mt-8"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:mt-8"
               >
                 <Download className="h-4 w-4" />
-                Ambil 10x Scan Gratis (Rp 0)
+                Coba Gratis (Rp 0)
               </motion.button>
             </motion.div>
 
@@ -150,10 +151,10 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
               transition={SPRING_SNAPPY}
               className={`${
                 mobileTier === '10rb' ? 'flex' : 'hidden'
-              } flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-7 lg:flex`}
+              } min-w-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-6 md:flex`}
             >
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-500 uppercase">Isi Saldo 10rb</span>
                   <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700">
                     100 Token
@@ -161,7 +162,7 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
                 </div>
 
                 <div className="mt-3.5 flex items-baseline gap-1.5 sm:mt-4">
-                  <span className="font-mono text-3xl font-extrabold text-slate-900 tabular-nums">
+                  <span className="font-mono text-2xl font-extrabold text-slate-900 tabular-nums xl:text-3xl">
                     Rp 10.000
                   </span>
                   <span className="font-mono text-xs text-slate-500">Rp 100 / nota</span>
@@ -194,7 +195,7 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:mt-8"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:mt-8"
               >
                 <MessageCircle className="h-4 w-4 text-[#059669]" />
                 Order 10rb via WA
@@ -207,22 +208,22 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
               transition={SPRING_SNAPPY}
               className={`${
                 mobileTier === '20rb' ? 'flex' : 'hidden'
-              } shadow-editorial relative flex-col justify-between overflow-hidden rounded-2xl border border-blue-200 bg-white p-5 transition-shadow hover:shadow-xl sm:p-7 lg:flex`}
+              } shadow-editorial relative min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-blue-200 bg-white p-5 transition-shadow hover:shadow-xl sm:p-6 md:flex`}
             >
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-1 bg-[#1D4ED8]"
               />
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#1D4ED8] uppercase">Isi Saldo 20rb</span>
                   <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-[#1D4ED8]">
-                    Pilihan Agen Ramai
+                    Paling Laris
                   </span>
                 </div>
 
                 <div className="mt-3.5 flex items-baseline gap-1.5 sm:mt-4">
-                  <span className="font-mono text-3xl font-extrabold text-slate-900 tabular-nums">
+                  <span className="font-mono text-2xl font-extrabold text-slate-900 tabular-nums xl:text-3xl">
                     Rp 20.000
                   </span>
                   <span className="font-mono text-xs text-slate-500">200 Token</span>
@@ -255,10 +256,67 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] sm:mt-8"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] sm:mt-8"
               >
                 <MessageCircle className="h-4 w-4" />
                 Order 20rb via WA
+              </motion.a>
+            </motion.div>
+
+            {/* Tier 4: Paket Custom */}
+            <motion.div
+              whileHover={{ y: -3 }}
+              transition={SPRING_SNAPPY}
+              className={`${
+                mobileTier === 'custom' ? 'flex' : 'hidden'
+              } min-w-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow hover:shadow-md sm:p-6 md:flex`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-500 uppercase">Paket Custom</span>
+                  <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">
+                    Multi-Cabang
+                  </span>
+                </div>
+
+                <div className="mt-3.5 flex items-baseline gap-1.5 sm:mt-4">
+                  <span className="font-mono text-2xl font-extrabold text-slate-900 xl:text-3xl">
+                    Fleksibel
+                  </span>
+                  <span className="text-xs text-slate-500">sesuai kebutuhan</span>
+                </div>
+
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3">
+                  Cocok untuk agen bertransaksi tinggi, banyak cabang/HP kasir, atau ingin atur kuota sendiri.
+                </p>
+
+                <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 sm:mt-6 sm:space-y-2.5 sm:pt-5">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                    <span>Bebas pilih nominal token besar atau Akses Unlimited</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                    <span>Tambah slot cabang &amp; perangkat HP kasir sesuai kebutuhan tim</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                    <span>Bantuan setup printer thermal, tabel tarif &amp; konsultasi langsung</span>
+                  </li>
+                </ul>
+              </div>
+
+              <motion.a
+                whileTap={{ scale: 0.97 }}
+                href={buildWhatsAppUrl(
+                  `Halo Admin ${PROMO_CONFIG.appName}, saya ingin konsultasi Paket Custom (kuota khusus / unlimited / multi-cabang).`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 sm:mt-8"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Tanya Custom via WA
               </motion.a>
             </motion.div>
           </div>
