@@ -6,7 +6,7 @@ export const PROMO_CONFIG = {
   appName: 'Agen Cerdas',
   shortName: 'Agen Cerdas',
   companyName: 'PT Rynz Digital Creative',
-  appVersion: 'v1.0.0',
+  appVersion: 'v1.0.1',
   apkSize: '~66 MB',
   minAndroid: 'Android 7.0+',
   /**
@@ -16,8 +16,8 @@ export const PROMO_CONFIG = {
   /**
    * Ganti dengan URL file APK final Anda (misalnya link Google Drive, GitHub Releases, atau hosting statis).
    */
-  apkFileName: 'agen-cerdas-v1.0.0.apk',
-  apkDownloadUrl: '/downloads/agen-cerdas-v1.0.0.apk',
+  apkFileName: 'agen-cerdas-v1.0.1.apk',
+  apkDownloadUrl: '/downloads/agen-cerdas-v1.0.1.apk',
   freeScanQuota: 10,
   tokenPriceIdr: 100,
 } as const;
