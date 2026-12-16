@@ -5,12 +5,14 @@ interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateGuide: () => void;
   onOpenDownload: () => void;
+  latestVersionLabel?: string;
 }
 
 export function Footer({
   onNavigateHome,
   onNavigateGuide,
   onOpenDownload,
+  latestVersionLabel,
 }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const waUrl = buildWhatsAppUrl(
@@ -33,7 +35,7 @@ export function Footer({
               <div>
                 <p className="text-base font-extrabold text-white">{PROMO_CONFIG.appName}</p>
                 <p className="text-xs text-slate-400">
-                  {PROMO_CONFIG.appVersion} · {PROMO_CONFIG.minAndroid}
+                  {latestVersionLabel ?? PROMO_CONFIG.appVersion} · {PROMO_CONFIG.minAndroid}
                 </p>
               </div>
             </div>
@@ -114,6 +116,18 @@ export function Footer({
                   className="transition-colors hover:text-white"
                 >
                   Harga Token
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#pembaruan"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHome('pembaruan');
+                  }}
+                  className="transition-colors hover:text-white"
+                >
+                  Pembaruan &amp; Fitur Baru
                 </a>
               </li>
               <li>

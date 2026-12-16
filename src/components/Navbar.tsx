@@ -17,6 +17,7 @@ const HOME_NAV_LINKS = [
   { id: 'tampilan', label: 'Tampilan' },
   { id: 'fitur', label: 'Fitur' },
   { id: 'harga', label: 'Harga' },
+  { id: 'pembaruan', label: 'Pembaruan' },
   { id: 'faq', label: 'FAQ' },
 ];
 

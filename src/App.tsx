@@ -15,11 +15,14 @@ import { EASE_OUT_EXPO } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
 import { ProblemSolutionSection } from './components/ProblemSolutionSection';
+import { ReleaseNotesSection } from './components/ReleaseNotesSection';
+import { useAppReleases } from './services/releasesService';
 
 export type ActiveView = 'home' | 'guide';
 
 export default function App() {
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+  const { releases, latest, isLive } = useAppReleases();
   const [activeView, setActiveView] = useState<ActiveView>(() =>
     window.location.hash === '#panduan' ? 'guide' : 'home'
   );
@@ -97,6 +100,12 @@ export default function App() {
               <ProblemSolutionSection />
               <HowItWorksSection />
               <PricingSection onOpenDownload={openDownloadModal} />
+              <ReleaseNotesSection
+                releases={releases}
+                latest={latest}
+                isLive={isLive}
+                onOpenDownload={openDownloadModal}
+              />
               <FaqSection />
               <FinalCtaSection onOpenDownload={openDownloadModal} />
             </motion.main>
@@ -107,10 +116,15 @@ export default function App() {
           onNavigateHome={navigateToHome}
           onNavigateGuide={navigateToGuide}
           onOpenDownload={openDownloadModal}
+          latestVersionLabel={`v${latest.versionName}`}
         />
         <FloatingWhatsApp />
 
-        <DownloadModal isOpen={isDownloadModalOpen} onClose={closeDownloadModal} />
+        <DownloadModal
+          isOpen={isDownloadModalOpen}
+          onClose={closeDownloadModal}
+          latestRelease={latest}
+        />
       </div>
     </MotionConfig>
   );

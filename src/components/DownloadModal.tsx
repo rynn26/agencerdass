@@ -14,14 +14,25 @@ import {
   isPlaceholderApkUrl,
   PROMO_CONFIG,
 } from '../config/promoConfig';
+import {
+  deriveApkFileName,
+  FALLBACK_RELEASE,
+  parseChangelogLines,
+  type WebAppRelease,
+} from '../services/releasesService';
 import { SPRING_SMOOTH } from './MotionPrimitives';
 
 interface DownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
+  latestRelease?: WebAppRelease;
 }
 
-export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
+export function DownloadModal({
+  isOpen,
+  onClose,
+  latestRelease,
+}: DownloadModalProps) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -35,9 +46,14 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  const isPlaceholder = isPlaceholderApkUrl();
+  const release = latestRelease ?? FALLBACK_RELEASE;
+  const versionLabel = `v${release.versionName}`;
+  const apkUrl = release.apkUrl || PROMO_CONFIG.apkDownloadUrl;
+  const apkFileName = deriveApkFileName(release);
+  const changelogPreview = parseChangelogLines(release.changelog).slice(0, 4);
+  const isPlaceholder = isPlaceholderApkUrl(apkUrl);
   const waSendApkUrl = buildWhatsAppUrl(
-    `Halo Admin ${PROMO_CONFIG.appName}, mohon kirimkan file APK versi terbaru (${PROMO_CONFIG.appVersion}) ke WhatsApp saya.`
+    `Halo Admin ${PROMO_CONFIG.appName}, mohon kirimkan file APK versi terbaru (${versionLabel}) ke WhatsApp saya.`
   );
 
   return (
@@ -73,7 +89,7 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
 
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#1D4ED8]">
               <Smartphone className="h-3.5 w-3.5" />
-              Android APK · {PROMO_CONFIG.appVersion}
+              Android APK · {versionLabel} (Build {release.buildNumber})
             </div>
 
             <h3
@@ -90,7 +106,23 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               .
             </p>
 
-            <div className="mt-5 space-y-2.5 rounded-xl border border-slate-200/80 bg-[#F8F8F6] p-4 text-xs text-slate-600 sm:text-sm">
+            {changelogPreview.length > 0 && (
+              <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/50 p-3.5 text-xs text-slate-700">
+                <p className="font-bold text-[#1D4ED8]">
+                  Pembaruan {versionLabel}:
+                </p>
+                <ul className="mt-1.5 space-y-1">
+                  {changelogPreview.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-4 space-y-2.5 rounded-xl border border-slate-200/80 bg-[#F8F8F6] p-4 text-xs text-slate-600 sm:text-sm">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
                 <span>1. Tekan tombol Download File APK atau minta file langsung via WhatsApp Admin.</span>
@@ -122,12 +154,12 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
             <div className="mt-6 flex flex-col gap-2.5">
               <motion.a
                 whileTap={{ scale: 0.98 }}
-                href={PROMO_CONFIG.apkDownloadUrl}
-                download={PROMO_CONFIG.apkFileName}
+                href={apkUrl}
+                download={apkFileName}
                 className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
               >
                 <Download className="h-4 w-4" />
-                Download File APK ({PROMO_CONFIG.appVersion})
+                Download File APK ({versionLabel})
               </motion.a>
 
               <motion.a
