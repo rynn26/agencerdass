@@ -12,7 +12,7 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
   const [mobileTier, setMobileTier] = useState<'free' | '10rb' | '20rb' | 'custom'>('20rb');
 
   return (
-    <section className="bg-[#F8F8F6] py-10 sm:py-24">
+    <section className="bg-[#FAF8F5] py-10 sm:py-24">
       <div id="harga" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
@@ -29,24 +29,32 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
           </div>
         </Reveal>
 
-        {/* Thaler Segregated Gains Strip */}
-        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-xs sm:mt-6 sm:px-5">
-          <span className="font-bold text-slate-700">
-            Bayar Rp 100 untuk Scan Struk, Anda otomatis dapat 4 bonus Rp 0:
-          </span>
-          {[
-            'Cetak Thermal Rp 0',
-            'Memori Harga Mesin Cerdas Rp 0',
-            'Backup Cloud Rp 0',
-            'Ekspor PDF/Excel Rp 0',
-          ].map((bonus) => (
-            <span
-              key={bonus}
-              className="rounded-lg bg-emerald-50 px-2.5 py-1 font-semibold text-[#059669]"
-            >
-              {bonus}
-            </span>
-          ))}
+        {/* Symmetrical 2x2 / 4-col Bonus Grid */}
+        <div className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-4 sm:mt-6 sm:p-5">
+          <p className="text-xs font-extrabold text-slate-800 sm:text-sm">
+            Bayar Rp 100 untuk Scan Struk, gratis 4 fitur pendukung:
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {[
+              { label: 'Cetak Thermal' },
+              { label: 'Memori Harga AI' },
+              { label: 'Backup Cloud' },
+              { label: 'Ekspor PDF/Excel' },
+            ].map((bonus) => (
+              <div
+                key={bonus.label}
+                className="flex flex-col justify-between gap-2 rounded-xl border border-emerald-200/70 bg-emerald-50/60 px-3 py-2.5"
+              >
+                <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-950">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#059669]" />
+                  <span className="leading-snug">{bonus.label}</span>
+                </div>
+                <span className="inline-flex self-start rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#059669] shadow-2xs">
+                  Rp 0
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Mobile-only 4-Tab Package Selector */}

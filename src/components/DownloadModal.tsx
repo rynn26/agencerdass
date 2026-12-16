@@ -87,9 +87,16 @@ export function DownloadModal({
               <X className="h-4 w-4" />
             </button>
 
-            <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#1D4ED8]">
-              <Smartphone className="h-3.5 w-3.5" />
-              Android APK · {versionLabel} (Build {release.buildNumber})
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/images/logo-mark.png"
+                alt={`Logo ${PROMO_CONFIG.appName}`}
+                className="h-9 w-9 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5 shadow-2xs"
+              />
+              <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#1D4ED8]">
+                <Smartphone className="h-3.5 w-3.5" />
+                Android APK · {versionLabel} (Build {release.buildNumber})
+              </div>
             </div>
 
             <h3

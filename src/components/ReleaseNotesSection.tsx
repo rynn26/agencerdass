@@ -34,7 +34,7 @@ export function ReleaseNotesSection({
   const olderReleases = releases.slice(1);
 
   return (
-    <section className="border-t border-slate-200/70 bg-[#F8F8F6] py-12 sm:py-24">
+    <section className="border-t border-slate-200/70 bg-[#FAF8F5] py-12 sm:py-24">
       <div id="pembaruan" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -111,7 +111,7 @@ export function ReleaseNotesSection({
                     whileTap={{ scale: 0.98 }}
                     href={latest.apkUrl}
                     download={deriveApkFileName(latest)}
-                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1E40AF]"
+                    className="btn-shimmer inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:from-[#1E40AF] hover:to-[#1D4ED8]"
                   >
                     <Download className="h-4 w-4" />
                     Download APK v{latest.versionName}

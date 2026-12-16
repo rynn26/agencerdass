@@ -20,18 +20,17 @@ export function Footer({
   );
 
   return (
-    <footer className="border-t border-slate-800 bg-[#0B1220] pt-10 pb-8 text-slate-300 sm:pt-14 sm:pb-10">
+    <footer className="border-t border-slate-800 bg-[#0B1220] pt-10 pb-24 text-slate-300 sm:pt-14 md:pb-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-7 sm:gap-10 md:grid-cols-12">
           {/* Brand & Powered by PT Rynz Dev */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D4ED8] text-xs font-extrabold text-white"
-              >
-                AC
-              </span>
+              <img
+                src="/images/logo-mark.png"
+                alt={`Logo ${PROMO_CONFIG.appName}`}
+                className="h-10 w-10 rounded-xl bg-white object-contain p-1 shadow-xs"
+              />
               <div>
                 <p className="text-base font-extrabold text-white">{PROMO_CONFIG.appName}</p>
                 <p className="text-xs text-slate-400">

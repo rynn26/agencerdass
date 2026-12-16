@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ClipboardCheck,
+  Gift,
+  Printer,
+  ScanLine,
+  SlidersHorizontal,
+  Sparkles,
+  Store,
+} from 'lucide-react';
 import { Reveal, SPRING_SNAPPY } from './MotionPrimitives';
 
 interface FeaturesBentoSectionProps {
@@ -129,7 +140,7 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
   );
 
   return (
-    <section className="bg-[#F8F8F6] py-10 sm:py-24">
+    <section className="bg-[#FAF8F5] py-10 sm:py-24">
       <div id="fitur" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Intro */}
         <Reveal>
@@ -150,84 +161,112 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
         <Reveal delay={0.05}>
           <div className="mt-8 grid items-center gap-6 sm:mt-12 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-6">
-              <h3 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+                <ScanLine className="h-3.5 w-3.5" />
+                Scan Struk &amp; Tarif AI
+              </div>
+              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 Pencatatan otomatis cukup foto struk nota, Share m-Banking &amp; Tabel Tarif
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                Foto struk EDC, pilih gambar dari galeri, atau <strong>Share langsung</strong> bukti transfer dari BRImo, Livin&apos;, BCA Mobile, DANA, dan WhatsApp. Aplikasi otomatis mengisi jenis transaksi, nominal, biaya bank, hingga nomor referensi sebelum Anda review dan simpan.
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3">
+                Foto struk EDC, pilih dari galeri, atau <strong>Share langsung</strong> bukti transfer BRImo, Livin&apos;, BCA Mobile, DANA, dan WhatsApp—semua terisi otomatis sebelum Anda simpan.
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-slate-700 sm:mt-5 sm:space-y-2.5">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Memori Harga Mesin Cerdas:</strong> mengingat tarif admin &amp; harga modal dari riwayat transaksi konter Anda
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Tabel Tarif Admin Custom:</strong> atur biaya admin per rentang nominal agar kasir tidak salah pasang tarif
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Layar Review Transaksi:</strong> koreksi nominal, pilih rekening, atau tandai kasbon dalam 1 layar
-                  </span>
-                </li>
-              </ul>
+              <div className="mt-4 space-y-2.5 sm:mt-5">
+                {[
+                  {
+                    icon: Sparkles,
+                    iconBox: 'bg-blue-50 text-[#1D4ED8]',
+                    title: 'Memori Harga Mesin Cerdas',
+                    desc: 'Otomatis mengingat tarif admin & harga modal dari riwayat konter Anda.',
+                  },
+                  {
+                    icon: SlidersHorizontal,
+                    iconBox: 'bg-blue-50 text-[#1D4ED8]',
+                    title: 'Tabel Tarif Admin Custom',
+                    desc: 'Atur biaya admin per rentang nominal agar kasir tidak salah tarif.',
+                  },
+                  {
+                    icon: ClipboardCheck,
+                    iconBox: 'bg-emerald-50 text-[#059669]',
+                    title: 'Layar Review Transaksi',
+                    desc: 'Koreksi nominal, pilih rekening, atau tandai kasbon dalam satu layar.',
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs"
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.iconBox}`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold text-slate-900 sm:text-sm">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="min-w-0 lg:col-span-6">
               <div className="shadow-editorial rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-6">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <span className="text-xs font-bold text-slate-900">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <span className="min-w-0 text-xs font-bold text-slate-900">
                     Alur Scan Struk + Tabel Tarif &amp; Mesin Cerdas
                   </span>
-                  <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
+                  <span className="shrink-0 whitespace-nowrap rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#1D4ED8]">
                     Otomatis
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-2.5 sm:mt-4 sm:space-y-3">
-                  <div className="flex items-center justify-between rounded-xl bg-[#F8F8F6] px-3.5 py-2.5 sm:px-4 sm:py-3">
-                    <div>
+                  <div className="flex flex-col gap-2 rounded-xl bg-[#FAF8F5] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900">
                         1. Terima Share / Foto Struk
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-slate-500">
                         BRImo / BCA / EDC · Transfer Rp 2.000.000
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-slate-700 tabular-nums">
+                    <span className="inline-flex shrink-0 self-start whitespace-nowrap rounded-lg border border-slate-200/80 bg-white px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 tabular-nums sm:self-center">
                       0,8 dtk
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl bg-[#F8F8F6] px-3.5 py-2.5 sm:px-4 sm:py-3">
-                    <div>
+                  <div className="flex flex-col gap-2 rounded-xl bg-[#FAF8F5] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900">
                         2. Cocokkan Tabel Tarif &amp; Price Memory
                       </p>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-slate-500">
                         Range Rp 1,5–2,5 jt · Biaya Bank Rp 6.500
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#1D4ED8] tabular-nums">
+                    <span className="inline-flex shrink-0 self-start whitespace-nowrap rounded-lg bg-blue-50 px-2.5 py-1 font-mono text-xs font-bold text-[#1D4ED8] tabular-nums sm:self-center">
                       Admin Rp 15.000
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2.5 sm:px-4 sm:py-3">
-                    <div>
+                  <div className="flex flex-col gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-4">
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-emerald-950">
                         3. Masuk Kas Laci, Rekening &amp; Laba Bersih
                       </p>
-                      <p className="text-[11px] text-emerald-800">
+                      <p className="mt-0.5 text-[11px] text-emerald-800">
                         Kas Fisik +Rp 2.015.000 · BRI -Rp 2.006.500
                       </p>
                     </div>
-                    <span className="font-mono text-xs font-extrabold text-[#059669] tabular-nums">
+                    <span className="inline-flex shrink-0 self-start whitespace-nowrap rounded-lg border border-emerald-200 bg-white/90 px-2.5 py-1 font-mono text-xs font-extrabold text-[#059669] tabular-nums sm:self-center">
                       +Rp 8.500
                     </span>
                   </div>
@@ -252,32 +291,60 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
             </div>
 
             <div className="min-w-0 order-1 lg:order-2 lg:col-span-6">
-              <h3 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#059669]">
+                <Printer className="h-3.5 w-3.5" />
+                Cetak Struk Thermal
+              </div>
+              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 Cetak struk thermal Bluetooth &amp; WiFi LAN pakai logo konter sendiri
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                Sambungkan printer lewat <strong>Bluetooth Classic</strong> maupun <strong>WiFi LAN (IP &amp; Port 9100)</strong>, atur tampilan struk sesuka Anda, dan cek hasilnya lewat Preview sebelum mencetak.
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3">
+                Sambungkan printer lewat <strong>Bluetooth Classic</strong> maupun <strong>WiFi LAN (IP &amp; Port 9100)</strong>, atur tampilan struk sesuka Anda, dan cek Preview sebelum mencetak.
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-slate-700 sm:mt-5 sm:space-y-2.5">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Ukuran 58mm &amp; 80mm (ESC/POS):</strong> cocok untuk Eppos, Panda, VSC, Iware, Zjiang
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Upload Logo &amp; Identitas Toko:</strong> nama toko, tagline, alamat, nomor HP/WA, dan 2 baris footer
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
-                  <span>
-                    <strong>Bonus Cetak Gratis:</strong> setiap 1 token Scan Struk sudah termasuk cetak struk gratis
-                  </span>
-                </li>
-              </ul>
+              <div className="mt-4 space-y-2.5 sm:mt-5">
+                {[
+                  {
+                    icon: Printer,
+                    iconBox: 'bg-emerald-50 text-[#059669]',
+                    title: 'Ukuran 58mm & 80mm (ESC/POS)',
+                    desc: 'Cocok untuk printer Eppos, Panda, VSC, Iware, dan Zjiang.',
+                  },
+                  {
+                    icon: Store,
+                    iconBox: 'bg-blue-50 text-[#1D4ED8]',
+                    title: 'Logo & Identitas Toko',
+                    desc: 'Tampilkan nama konter, tagline, alamat, nomor WA, dan catatan footer.',
+                  },
+                  {
+                    icon: Gift,
+                    iconBox: 'bg-emerald-50 text-[#059669]',
+                    title: 'Bonus Cetak Gratis (Rp 0)',
+                    desc: 'Setiap 1 token Scan Struk sudah termasuk cetak struk thermal gratis.',
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-2xs"
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.iconBox}`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold text-slate-900 sm:text-sm">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </Reveal>
@@ -311,7 +378,7 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveCategory(tab.id)}
-                    className={`relative whitespace-nowrap rounded-lg px-3 py-1.5 text-center text-xs font-semibold transition-colors ${
+                    className={`relative min-w-0 rounded-lg px-2 py-2 text-center text-xs leading-snug font-semibold transition-colors sm:whitespace-nowrap sm:px-3 sm:py-1.5 ${
                       isSelected ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -389,9 +456,9 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
                     </div>
                   </div>
 
-                  <div className="mt-5 hidden items-center justify-between rounded-xl bg-[#F8F8F6] px-3.5 py-2.5 text-xs sm:flex">
-                    <span className="font-medium text-slate-600">{mod.snippetLabel}</span>
-                    <span className={`rounded-lg px-2.5 py-1 font-mono font-bold ${badgeColor}`}>
+                  <div className="mt-5 hidden items-center justify-between gap-3 rounded-xl bg-[#F8F8F6] px-3.5 py-2.5 text-xs sm:flex">
+                    <span className="min-w-0 font-medium text-slate-600">{mod.snippetLabel}</span>
+                    <span className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 font-mono font-bold ${badgeColor}`}>
                       {mod.snippetValue}
                     </span>
                   </div>

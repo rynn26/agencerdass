@@ -110,7 +110,7 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => handleSelectPreset(preset)}
-                      className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 text-center text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+                      className={`relative min-w-0 rounded-lg px-2 py-2 text-center text-xs leading-snug font-semibold transition-colors sm:whitespace-nowrap sm:px-3 sm:py-1.5 sm:text-sm ${
                         isSelected ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -148,7 +148,7 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
               {(
                 [
                   { step: 1, label: '1. Foto' },
-                  { step: 2, label: '2. Mesin Cerdas' },
+                  { step: 2, label: '2. Scan AI' },
                   { step: 3, label: '3. Struk' },
                 ] as const
               ).map((item) => {
@@ -160,7 +160,7 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveMobileStep(item.step)}
-                    className={`relative whitespace-nowrap rounded-lg px-1 py-2 text-[11px] font-bold transition-colors sm:text-xs ${
+                    className={`relative min-w-0 whitespace-nowrap rounded-lg px-1.5 py-2 text-[11px] font-bold transition-colors sm:text-xs ${
                       active ? 'text-white' : 'text-slate-600'
                     }`}
                   >
@@ -305,13 +305,13 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
 
                       {/* Interactive Admin Fee Stepper */}
                       <div className="rounded-xl border border-slate-200/90 p-3">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-slate-700">
+                        <div className="flex items-center justify-between gap-3 text-xs">
+                          <span className="min-w-0 font-semibold text-slate-700">
                             Biaya Admin Pelanggan
                           </span>
                           <PopValue
                             valueKey={customerAdmin}
-                            className="font-mono text-sm font-bold text-[#1D4ED8] tabular-nums"
+                            className="shrink-0 whitespace-nowrap font-mono text-sm font-bold text-[#1D4ED8] tabular-nums"
                           >
                             {formatRupiah(customerAdmin)}
                           </PopValue>
@@ -368,11 +368,11 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
                 {/* Net Profit + Cash/Bank Mutation Chips */}
                 <div className="mt-3 space-y-2">
                   <div className="rounded-xl border border-emerald-200/70 bg-emerald-50/80 p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-emerald-900">Laba Bersih Konter</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="min-w-0 text-xs font-bold text-emerald-900">Laba Bersih Konter</span>
                       <PopValue
                         valueKey={`${selectedPreset.id}-${mutation.netProfit}`}
-                        className="font-mono text-base font-extrabold text-[#059669] tabular-nums"
+                        className="shrink-0 whitespace-nowrap font-mono text-base font-extrabold text-[#059669] tabular-nums"
                       >
                         {formatSignedRupiah(mutation.netProfit)}
                       </PopValue>
@@ -490,11 +490,11 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
                         </div>
                       </div>
 
-                      <div className="flex justify-between text-xs font-bold text-slate-950">
+                      <div className="flex justify-between gap-3 text-xs font-bold text-slate-950">
                         <span>TOTAL BAYAR</span>
                         <PopValue
                           valueKey={mutation.totalPelangganBayar}
-                          className="tabular-nums"
+                          className="shrink-0 whitespace-nowrap tabular-nums"
                         >
                           {formatRupiah(mutation.totalPelangganBayar)}
                         </PopValue>

@@ -58,7 +58,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
   });
 
   return (
-    <main className="bg-[#F8F8F6] pb-14 sm:pb-24">
+    <main className="bg-[#FAF8F5] pb-24 sm:pb-24">
       {/* Top Guide Hero */}
       <section className="border-b border-slate-200/80 bg-white pt-6 pb-8 sm:pt-10 sm:pb-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -115,14 +115,14 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
             <div
               role="tablist"
               aria-label="Pilih peran alur kerja"
-              className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200/80 bg-[#F8F8F6] p-1 sm:inline-flex"
+              className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-slate-200/80 bg-[#FAF8F5] p-1.5 sm:inline-flex sm:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={workflowRole === 'owner'}
                 onClick={() => setWorkflowRole('owner')}
-                className={`relative whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                className={`relative min-w-0 rounded-lg px-2.5 py-2.5 text-center text-xs leading-snug font-bold transition-colors sm:whitespace-nowrap sm:px-4 sm:py-2 sm:text-sm ${
                   workflowRole === 'owner' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -133,14 +133,17 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
                     className="absolute inset-0 rounded-lg bg-[#1D4ED8]"
                   />
                 )}
-                <span className="relative z-10">Alur Pemilik (Owner)</span>
+                <span className="relative z-10">
+                  <span className="sm:hidden">Pemilik (Owner)</span>
+                  <span className="hidden sm:inline">Alur Pemilik (Owner)</span>
+                </span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={workflowRole === 'kasir'}
                 onClick={() => setWorkflowRole('kasir')}
-                className={`relative whitespace-nowrap rounded-lg px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                className={`relative min-w-0 rounded-lg px-2.5 py-2.5 text-center text-xs leading-snug font-bold transition-colors sm:whitespace-nowrap sm:px-4 sm:py-2 sm:text-sm ${
                   workflowRole === 'kasir' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -151,7 +154,10 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
                     className="absolute inset-0 rounded-lg bg-slate-900"
                   />
                 )}
-                <span className="relative z-10">Alur Karyawan (Kasir)</span>
+                <span className="relative z-10">
+                  <span className="sm:hidden">Karyawan (Kasir)</span>
+                  <span className="hidden sm:inline">Alur Karyawan (Kasir)</span>
+                </span>
               </button>
             </div>
           </div>

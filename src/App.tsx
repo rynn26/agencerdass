@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { AppGallerySection } from './components/AppGallerySection';
 import { AppGuidePage } from './components/AppGuidePage';
+import { CompatibilityMarqueeSection } from './components/CompatibilityMarqueeSection';
 import { DownloadModal } from './components/DownloadModal';
 import { FaqSection } from './components/FaqSection';
 import { FeaturesBentoSection } from './components/FeaturesBentoSection';
@@ -16,6 +17,8 @@ import { Navbar } from './components/Navbar';
 import { PricingSection } from './components/PricingSection';
 import { ProblemSolutionSection } from './components/ProblemSolutionSection';
 import { ReleaseNotesSection } from './components/ReleaseNotesSection';
+import { SavingsCalculatorSection } from './components/SavingsCalculatorSection';
+import { StickyMobileDownloadBar } from './components/StickyMobileDownloadBar';
 import { useAppReleases } from './services/releasesService';
 
 export type ActiveView = 'home' | 'guide';
@@ -93,12 +96,17 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
             >
-              <HeroSection onOpenDownload={openDownloadModal} />
+              <HeroSection
+                onOpenDownload={openDownloadModal}
+                latestVersionLabel={`v${latest.versionName}`}
+              />
+              <CompatibilityMarqueeSection />
               <InteractiveDemoSection onOpenDownload={openDownloadModal} />
               <AppGallerySection />
               <FeaturesBentoSection onOpenGuide={navigateToGuide} />
               <ProblemSolutionSection />
               <HowItWorksSection />
+              <SavingsCalculatorSection onOpenDownload={openDownloadModal} />
               <PricingSection onOpenDownload={openDownloadModal} />
               <ReleaseNotesSection
                 releases={releases}
@@ -119,6 +127,11 @@ export default function App() {
           latestVersionLabel={`v${latest.versionName}`}
         />
         <FloatingWhatsApp />
+        <StickyMobileDownloadBar
+          latestRelease={latest}
+          isModalOpen={isDownloadModalOpen}
+          onOpenDownload={openDownloadModal}
+        />
 
         <DownloadModal
           isOpen={isDownloadModalOpen}

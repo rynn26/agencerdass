@@ -46,12 +46,11 @@ export function Navbar({
           }}
           className="inline-flex items-center gap-2.5 whitespace-nowrap text-slate-900"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1D4ED8] text-[11px] font-extrabold text-white"
-          >
-            AC
-          </span>
+          <img
+            src="/images/logo-mark.png"
+            alt={`Logo ${PROMO_CONFIG.appName}`}
+            className="h-8 w-8 rounded-lg border border-slate-200/80 bg-white object-contain p-0.5 shadow-2xs"
+          />
           <span className="text-sm font-extrabold tracking-tight sm:text-[15px]">
             {PROMO_CONFIG.appName}
           </span>

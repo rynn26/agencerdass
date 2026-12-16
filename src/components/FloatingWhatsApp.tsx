@@ -33,7 +33,7 @@ export function FloatingWhatsApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat WhatsApp Admin"
-          className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#059669] px-4 py-2.5 text-xs font-bold text-white shadow-lg transition-colors hover:bg-[#047857] sm:right-5 sm:bottom-5 sm:text-sm"
+          className="fixed right-4 bottom-20 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#059669] px-4 py-2.5 text-xs font-bold text-white shadow-lg transition-colors hover:bg-[#047857] md:right-5 md:bottom-5 md:text-sm"
         >
           <MessageCircle className="h-4 w-4" />
           <span className="hidden sm:inline">Chat Admin WA</span>

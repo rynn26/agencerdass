@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { Reveal, SPRING_SNAPPY } from './MotionPrimitives';
 
 const COMPARISONS = [
@@ -48,7 +49,7 @@ export function ProblemSolutionSection() {
             role="tab"
             aria-selected={mobileTab === 'after'}
             onClick={() => setMobileTab('after')}
-            className={`relative whitespace-nowrap rounded-lg py-2 text-xs font-bold transition-colors ${
+            className={`relative min-w-0 rounded-lg px-2 py-2.5 text-center text-xs leading-snug font-bold transition-colors sm:whitespace-nowrap ${
               mobileTab === 'after' ? 'text-white' : 'text-slate-600'
             }`}
           >
@@ -66,7 +67,7 @@ export function ProblemSolutionSection() {
             role="tab"
             aria-selected={mobileTab === 'before'}
             onClick={() => setMobileTab('before')}
-            className={`relative whitespace-nowrap rounded-lg py-2 text-xs font-bold transition-colors ${
+            className={`relative min-w-0 rounded-lg px-2 py-2.5 text-center text-xs leading-snug font-bold transition-colors sm:whitespace-nowrap ${
               mobileTab === 'before' ? 'text-white' : 'text-slate-600'
             }`}
           >
@@ -87,15 +88,18 @@ export function ProblemSolutionSection() {
             <div
               className={`${
                 mobileTab === 'before' ? 'block' : 'hidden'
-              } rounded-2xl border border-slate-200/80 bg-[#F8F8F6] p-5 sm:p-8 lg:block`}
+              } rounded-2xl border border-rose-200/70 bg-[#FFF8F6] p-5 sm:p-8 lg:block`}
             >
-              <h3 className="text-base font-extrabold text-slate-900 sm:text-lg">
-                Cara Lama (Buku Tulis &amp; Hitung Manual)
-              </h3>
-              <dl className="mt-4 space-y-4 divide-y divide-slate-200/80 sm:mt-6 sm:space-y-5">
+              <div className="flex items-center gap-2">
+                <XCircle className="h-5 w-5 shrink-0 text-rose-500" />
+                <h3 className="text-base font-extrabold text-slate-900 sm:text-lg">
+                  Cara Lama (Buku Tulis &amp; Hitung Manual)
+                </h3>
+              </div>
+              <dl className="mt-4 space-y-4 divide-y divide-rose-200/60 sm:mt-6 sm:space-y-5">
                 {COMPARISONS.map((item) => (
                   <div key={item.aspect} className="pt-3.5 first:pt-0 sm:pt-4">
-                    <dt className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+                    <dt className="text-xs font-bold tracking-wide text-rose-700/80 uppercase">
                       {item.aspect}
                     </dt>
                     <dd className="mt-1 text-sm leading-relaxed text-slate-600 sm:mt-1.5">
@@ -110,12 +114,15 @@ export function ProblemSolutionSection() {
             <div
               className={`${
                 mobileTab === 'after' ? 'block' : 'hidden'
-              } shadow-editorial rounded-2xl border border-blue-200/80 bg-white p-5 sm:p-8 lg:block`}
+              } shadow-editorial rounded-2xl border border-blue-200 bg-gradient-to-b from-[#F3F8FF] to-white p-5 sm:p-8 lg:block`}
             >
-              <h3 className="text-base font-extrabold text-[#1D4ED8] sm:text-lg">
-                Pakai Agen Cerdas
-              </h3>
-              <dl className="mt-4 space-y-4 divide-y divide-slate-100 sm:mt-6 sm:space-y-5">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#059669]" />
+                <h3 className="text-base font-extrabold text-[#1D4ED8] sm:text-lg">
+                  Pakai Agen Cerdas
+                </h3>
+              </div>
+              <dl className="mt-4 space-y-4 divide-y divide-blue-100 sm:mt-6 sm:space-y-5">
                 {COMPARISONS.map((item) => (
                   <div key={item.aspect} className="pt-3.5 first:pt-0 sm:pt-4">
                     <dt className="text-xs font-bold tracking-wide text-[#1D4ED8] uppercase">

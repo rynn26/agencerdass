@@ -1,5 +1,12 @@
-import type { ReactNode } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from 'motion/react';
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -70,5 +77,55 @@ export function PopValue({ valueKey, children, className }: PopValueProps) {
     >
       {children}
     </motion.span>
+  );
+}
+
+interface AnimatedCounterProps {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+  className?: string;
+}
+
+export function AnimatedCounter({
+  value,
+  prefix = '',
+  suffix = '',
+  duration = 1.0,
+  className,
+}: AnimatedCounterProps) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const prefersReducedMotion = useReducedMotion();
+  const [displayValue, setDisplayValue] = useState(
+    prefersReducedMotion ? value : 0
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayValue(value);
+      return;
+    }
+    if (!inView) return;
+
+    const controls = animate(0, value, {
+      duration,
+      ease: EASE_OUT_EXPO,
+      onUpdate: (latest) => {
+        setDisplayValue(Math.round(latest));
+      },
+    });
+    return () => controls.stop();
+  }, [inView, value, duration, prefersReducedMotion]);
+
+  const formatted = new Intl.NumberFormat('id-ID').format(displayValue);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className ?? ''}`}>
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
   );
 }

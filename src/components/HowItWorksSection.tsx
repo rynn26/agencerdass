@@ -5,22 +5,34 @@ const STEPS = [
     step: '1',
     title: 'Install APK 1 menit (dapat 10x Scan Rp 0)',
     desc: 'Unduh APK Android, isi nama konter serta saldo awal laci dan rekening bank Anda tanpa bayar sepeser pun.',
+    image: '/images/step-1-install.png',
+    alt: 'Ilustrasi 3D smartphone Android aman siap pakai untuk pembukuan konter',
+    headerBg: 'bg-[#EEF5FF]',
+    badgeBg: 'bg-[#1D4ED8]',
   },
   {
     step: '2',
     title: 'Foto struk nota atau share dari m-Banking',
     desc: 'Saat melayani pelanggan, cukup jepret foto struk nota EDC atau share screenshot BRImo/BCA/DANA—semua otomatis tercatat tanpa ketik manual.',
+    image: '/images/step-2-scan-ai.png',
+    alt: 'Ilustrasi 3D scan struk nota dengan kamera HP secara otomatis',
+    headerBg: 'bg-[#FFF7ED]',
+    badgeBg: 'bg-[#D97706]',
   },
   {
     step: '3',
     title: 'Cetak struk & tutup shift selisih Rp 0',
     desc: 'Cetak bukti thermal 58mm/80mm berlogo toko, lalu cek laporan laba bersih harian tanpa lembur kalkulator.',
+    image: '/images/step-3-thermal-shift.png',
+    alt: 'Ilustrasi 3D printer thermal Bluetooth dan grafik laba konter meningkat',
+    headerBg: 'bg-[#ECFDF5]',
+    badgeBg: 'bg-[#059669]',
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section className="border-t border-slate-200/70 bg-white py-10 sm:py-20">
+    <section className="border-t border-slate-200/70 bg-white py-12 sm:py-20">
       <div id="cara-kerja" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-xl">
@@ -33,18 +45,29 @@ export function HowItWorksSection() {
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-3 sm:mt-10 md:grid-cols-3 md:gap-6">
+        <div className="mt-7 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6">
           {STEPS.map((item, idx) => (
             <Reveal key={item.step} delay={idx * 0.07}>
-              <div className="flex h-full items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-[#F8F8F6] p-4 md:block md:p-6">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1D4ED8] font-mono text-xs font-bold text-white">
-                  {item.step}
-                </span>
-                <div>
-                  <h3 className="text-sm font-extrabold text-slate-900 md:mt-4 md:text-base">
+              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-[#FAF8F5] shadow-2xs transition-all hover:-translate-y-1 hover:shadow-md">
+                <div className={`relative overflow-hidden ${item.headerBg}`}>
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="aspect-16/10 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <span
+                    className={`absolute top-3 left-3 inline-flex h-8 w-8 items-center justify-center rounded-full ${item.badgeBg} font-mono text-xs font-bold text-white shadow-sm`}
+                  >
+                    {item.step}
+                  </span>
+                </div>
+
+                <div className="flex-1 p-5 sm:p-6">
+                  <h3 className="text-base font-extrabold text-slate-900">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 md:mt-2 md:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {item.desc}
                   </p>
                 </div>
