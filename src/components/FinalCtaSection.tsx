@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { CheckCircle2, Download, MessageCircle } from 'lucide-react';
+import { Download, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, PROMO_CONFIG } from '../config/promoConfig';
 import { Reveal, SPRING_SNAPPY } from './MotionPrimitives';
 
@@ -29,12 +29,7 @@ export function FinalCtaSection({ onOpenDownload }: FinalCtaSectionProps) {
 
             <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-emerald-300 backdrop-blur-xs">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Siap pakai dalam 3 menit
-                </span>
-
-                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+                <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
                   Cukup foto struk nota, pembukuan konter beres otomatis.
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-base">

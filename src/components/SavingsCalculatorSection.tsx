@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Calculator, Clock, Download, Sparkles, TrendingUp } from 'lucide-react';
+import { Clock, Download, Receipt, TrendingUp } from 'lucide-react';
 import { formatRupiah, PROMO_CONFIG } from '../config/promoConfig';
 import { PopValue, Reveal, SPRING_SMOOTH, SPRING_SNAPPY } from './MotionPrimitives';
 
@@ -37,11 +37,10 @@ export function SavingsCalculatorSection({
       >
         <Reveal>
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
-              <Calculator className="h-3.5 w-3.5" />
-              Kalkulator Transparan ala Konter
-            </div>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-sm font-semibold text-[#1D4ED8]">
+              Simulasi Biaya &amp; Keuntungan
+            </p>
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Hitung sendiri untungnya dibanding biaya token Rp 100
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -158,7 +157,7 @@ export function SavingsCalculatorSection({
 
                   <div className="rounded-2xl border border-blue-200/80 bg-white p-4">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <Receipt className="h-3.5 w-3.5" />
                       Biaya Scan Struk / Hari
                     </div>
                     <p className="mt-1.5 font-mono text-xl font-extrabold text-slate-900 sm:text-2xl">
@@ -214,7 +213,7 @@ export function SavingsCalculatorSection({
                   whileTap={{ scale: 0.97 }}
                   transition={SPRING_SNAPPY}
                   onClick={onOpenDownload}
-                  className="btn-shimmer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:from-[#1E40AF] hover:to-[#1D4ED8]"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:from-[#1E40AF] hover:to-[#1D4ED8]"
                 >
                   <Download className="h-4 w-4" />
                   Coba 10x Scan Gratis Sekarang

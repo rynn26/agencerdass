@@ -60,7 +60,7 @@ export function StickyMobileDownloadBar({
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
               onClick={onOpenDownload}
-              className="btn-shimmer inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#1E40AF]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#1E40AF]"
             >
               <Download className="h-3.5 w-3.5" />
               Download

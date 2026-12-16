@@ -1,4 +1,4 @@
-import { CheckCircle2, Printer, Smartphone, Sparkles, Wallet } from 'lucide-react';
+import { CheckCircle2, Gift, Printer, Smartphone, Wallet } from 'lucide-react';
 import { AnimatedCounter, Reveal } from './MotionPrimitives';
 
 const COMPATIBLE_ECOSYSTEM: {
@@ -33,7 +33,7 @@ const METRICS = [
     accentBg: 'bg-blue-50 text-[#1D4ED8]',
   },
   {
-    icon: Sparkles,
+    icon: Gift,
     prefix: '',
     value: 10,
     suffix: 'x',

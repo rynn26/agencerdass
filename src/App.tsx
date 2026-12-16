@@ -25,7 +25,7 @@ export type ActiveView = 'home' | 'guide';
 
 export default function App() {
   const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
-  const { releases, latest, isLive } = useAppReleases();
+  const { releases, latest } = useAppReleases();
   const [activeView, setActiveView] = useState<ActiveView>(() =>
     window.location.hash === '#panduan' ? 'guide' : 'home'
   );
@@ -111,7 +111,6 @@ export default function App() {
               <ReleaseNotesSection
                 releases={releases}
                 latest={latest}
-                isLive={isLive}
                 onOpenDownload={openDownloadModal}
               />
               <FaqSection />

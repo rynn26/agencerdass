@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, Download, MessageCircle, Printer, Sparkles } from 'lucide-react';
+import { CheckCircle2, Download, MessageCircle, Printer } from 'lucide-react';
 import { buildWhatsAppUrl, PROMO_CONFIG } from '../config/promoConfig';
 import { EASE_OUT_EXPO, SPRING_SNAPPY } from './MotionPrimitives';
 
@@ -56,18 +56,14 @@ export function HeroSection({
       <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Copy */}
         <div className="min-w-0 lg:col-span-6">
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1D4ED8] shadow-xs"
+            className="text-sm font-bold text-[#1D4ED8]"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#059669] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
-            </span>
-            <span>{latestVersionLabel} · Pencatatan Otomatis Konter &amp; BRILink</span>
-          </motion.div>
+            Aplikasi Pencatatan Konter &amp; BRILink · {latestVersionLabel}
+          </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
@@ -100,7 +96,7 @@ export function HeroSection({
               whileTap={{ scale: 0.97 }}
               transition={SPRING_SNAPPY}
               onClick={onOpenDownload}
-              className="btn-shimmer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:from-[#1E40AF] hover:to-[#1D4ED8]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition-all hover:from-[#1E40AF] hover:to-[#1D4ED8]"
             >
               <Download className="h-4 w-4" />
               Ambil 10x Scan Gratis (Rp 0)
@@ -172,7 +168,7 @@ export function HeroSection({
               className="animate-float-slow pointer-events-none absolute -top-4 -left-3 z-20 hidden items-center gap-2.5 rounded-2xl border border-emerald-200/90 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-sm sm:flex"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
-                <Sparkles className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4" />
               </span>
               <div className="leading-tight">
                 <p className="text-[11px] font-bold text-slate-900">

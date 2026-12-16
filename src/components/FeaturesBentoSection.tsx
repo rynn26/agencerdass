@@ -9,7 +9,6 @@ import {
   Printer,
   ScanLine,
   SlidersHorizontal,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import { Reveal, SPRING_SNAPPY } from './MotionPrimitives';
@@ -161,11 +160,10 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
         <Reveal delay={0.05}>
           <div className="mt-8 grid items-center gap-6 sm:mt-12 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
-                <ScanLine className="h-3.5 w-3.5" />
-                Scan Struk &amp; Tarif AI
-              </div>
-              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              <p className="text-xs font-bold tracking-wide text-[#1D4ED8] uppercase">
+                Scan Struk &amp; Tarif
+              </p>
+              <h3 className="mt-2 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 Pencatatan otomatis cukup foto struk nota, Share m-Banking &amp; Tabel Tarif
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3">
@@ -174,7 +172,7 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
               <div className="mt-4 space-y-2.5 sm:mt-5">
                 {[
                   {
-                    icon: Sparkles,
+                    icon: ScanLine,
                     iconBox: 'bg-blue-50 text-[#1D4ED8]',
                     title: 'Memori Harga Mesin Cerdas',
                     desc: 'Otomatis mengingat tarif admin & harga modal dari riwayat konter Anda.',
@@ -291,11 +289,10 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
             </div>
 
             <div className="min-w-0 order-1 lg:order-2 lg:col-span-6">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#059669]">
-                <Printer className="h-3.5 w-3.5" />
+              <p className="text-xs font-bold tracking-wide text-[#059669] uppercase">
                 Cetak Struk Thermal
-              </div>
-              <h3 className="mt-3 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              </p>
+              <h3 className="mt-2 text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                 Cetak struk thermal Bluetooth &amp; WiFi LAN pakai logo konter sendiri
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3">
