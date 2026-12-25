@@ -33,7 +33,7 @@ export function SavingsCalculatorSection({
     <section className="bg-white py-12 sm:py-24">
       <div
         id="kalkulator"
-        className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+        className="promo-container scroll-mt-24"
       >
         <Reveal>
           <div className="max-w-2xl">

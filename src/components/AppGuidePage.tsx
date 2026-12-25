@@ -61,7 +61,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
     <main className="bg-[#FAF8F5] pb-24 sm:pb-24">
       {/* Top Guide Hero */}
       <section className="border-b border-slate-200/80 bg-white pt-6 pb-8 sm:pt-10 sm:pb-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="promo-container">
           <button
             type="button"
             onClick={onBack}
@@ -100,7 +100,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
       </section>
 
       {/* Section A: End-to-End Workflow (Owner vs Kasir) */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="promo-container pt-8 sm:pt-12">
         <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -202,7 +202,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
       </section>
 
       {/* Section B: Complete 20-Screen Catalog */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="promo-container pt-8 sm:pt-12">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
@@ -375,7 +375,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
       </section>
 
       {/* Section C: Bottom Navigation Comparison (Owner vs Kasir) */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="promo-container pt-8 sm:pt-12">
         <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-8">
           <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
             Perbedaan 5 Menu Bawah: Mode Owner vs Mode Kasir
@@ -421,7 +421,7 @@ export function AppGuidePage({ onBack, onOpenDownload }: AppGuidePageProps) {
       </section>
 
       {/* Section D: Bottom Action CTA */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+      <section className="promo-container pt-8 sm:pt-12">
         <div className="flex flex-col justify-between gap-6 rounded-3xl bg-[#0F172A] px-6 py-9 text-white sm:flex-row sm:items-center sm:px-10 sm:py-12">
           <div className="max-w-xl">
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">

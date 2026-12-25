@@ -13,7 +13,7 @@ export function PricingSection({ onOpenDownload }: PricingSectionProps) {
 
   return (
     <section className="bg-[#FAF8F5] py-10 sm:py-24">
-      <div id="harga" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div id="harga" className="promo-container scroll-mt-24">
         <Reveal>
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#1D4ED8]">

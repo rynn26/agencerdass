@@ -26,7 +26,7 @@ export function ProblemSolutionSection() {
 
   return (
     <section className="bg-white py-10 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="promo-container">
         <Reveal>
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#1D4ED8]">

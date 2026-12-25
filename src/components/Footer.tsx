@@ -21,7 +21,7 @@ export function Footer({
 
   return (
     <footer className="border-t border-slate-800 bg-[#0B1220] pt-10 pb-24 text-slate-300 sm:pt-14 md:pb-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="promo-container">
         <div className="grid gap-7 sm:gap-10 md:grid-cols-12">
           {/* Brand & Powered by PT Rynz Dev */}
           <div className="md:col-span-5">

@@ -32,7 +32,7 @@ export function ReleaseNotesSection({
 
   return (
     <section className="border-t border-slate-200/70 bg-[#FAF8F5] py-12 sm:py-24">
-      <div id="pembaruan" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div id="pembaruan" className="promo-container scroll-mt-24">
         <Reveal>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>

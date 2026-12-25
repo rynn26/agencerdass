@@ -63,7 +63,7 @@ export function CompatibilityMarqueeSection() {
 
   return (
     <section className="border-y border-slate-200/80 bg-white py-8 sm:py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="promo-container">
         {/* Animated Metrics Row */}
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-3">

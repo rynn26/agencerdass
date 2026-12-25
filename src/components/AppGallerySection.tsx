@@ -89,7 +89,7 @@ export function AppGallerySection() {
 
   return (
     <section className="bg-white py-10 sm:py-16">
-      <div id="tampilan" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div id="tampilan" className="promo-container scroll-mt-24">
         <Reveal>
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy & Desktop 5-Screen Selector */}
@@ -220,7 +220,7 @@ export function AppGallerySection() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: direction * -20 }}
                       transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                      className="mx-auto max-w-[240px] overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-editorial sm:max-w-[275px]"
+                      className="mx-auto max-w-[240px] overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-editorial sm:max-w-[275px] xl:max-w-[310px] 2xl:max-w-[340px]"
                     >
                       <img
                         src={activeScreen.src}

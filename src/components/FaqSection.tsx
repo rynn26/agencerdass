@@ -40,7 +40,7 @@ export function FaqSection() {
 
   return (
     <section className="bg-white py-10 sm:py-24">
-      <div id="faq" className="scroll-mt-24 mx-auto grid max-w-6xl gap-6 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div id="faq" className="promo-container scroll-mt-24 grid gap-6 sm:gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="text-sm font-semibold text-[#1D4ED8]">FAQ</p>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">

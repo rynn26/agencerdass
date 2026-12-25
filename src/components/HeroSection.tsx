@@ -53,7 +53,7 @@ export function HeroSection({
 
   return (
     <section className="bg-hero-aura pt-7 pb-10 sm:pt-14 sm:pb-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="promo-container grid items-center gap-7 lg:grid-cols-12 lg:gap-10 xl:gap-14 2xl:gap-16">
         {/* Left Copy */}
         <div className="min-w-0 lg:col-span-6">
           <motion.p
@@ -69,7 +69,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.05, ease: EASE_OUT_EXPO }}
-            className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[2.75rem] sm:leading-[1.1]"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[2.75rem] sm:leading-[1.1] xl:text-[3.15rem] xl:leading-[1.08]"
           >
             Foto struk nota, langsung tercatat otomatis. Cuma{' '}
             <span className="whitespace-nowrap text-[#1D4ED8]">Rp 100.</span>
@@ -79,7 +79,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.11, ease: EASE_OUT_EXPO }}
-            className="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base"
+            className="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base xl:max-w-xl 2xl:max-w-2xl"
           >
             Tidak perlu ngetik manual atau rugi puluhan ribu gara-gara lupa catat. Cukup jepret struk EDC/nota atau share bukti m-Banking—uang laci, saldo rekening, dan laba bersih langsung beres otomatis. Plus bonus cetak struk thermal gratis.
           </motion.p>
@@ -152,7 +152,7 @@ export function HeroSection({
           transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT_EXPO }}
           className="relative min-w-0 lg:col-span-6"
         >
-          <div className="relative rounded-3xl border border-blue-100/90 bg-[#EFF4FB] p-4 sm:p-6">
+          <div className="relative rounded-3xl border border-blue-100/90 bg-[#EFF4FB] p-4 sm:p-6 xl:p-8">
             {/* Subtle radial blue/emerald glow backdrop */}
             <div
               aria-hidden="true"

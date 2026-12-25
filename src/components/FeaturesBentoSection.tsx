@@ -140,7 +140,7 @@ export function FeaturesBentoSection({ onOpenGuide }: FeaturesBentoSectionProps)
 
   return (
     <section className="bg-[#FAF8F5] py-10 sm:py-24">
-      <div id="fitur" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div id="fitur" className="promo-container scroll-mt-24">
         {/* Section Intro */}
         <Reveal>
           <div className="max-w-2xl">

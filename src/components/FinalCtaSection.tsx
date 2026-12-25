@@ -14,7 +14,7 @@ export function FinalCtaSection({ onOpenDownload }: FinalCtaSectionProps) {
 
   return (
     <section className="bg-white pb-10 sm:pb-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="promo-container">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1536] via-[#13296B] to-[#1D4ED8] px-5 py-8 text-white shadow-xl sm:px-10 sm:py-14 lg:px-12">
             {/* Ambient Sky & Emerald Glow Orbs */}

@@ -33,7 +33,7 @@ const STEPS = [
 export function HowItWorksSection() {
   return (
     <section className="border-t border-slate-200/70 bg-white py-12 sm:py-20">
-      <div id="cara-kerja" className="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div id="cara-kerja" className="promo-container scroll-mt-24">
         <Reveal>
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-[#1D4ED8]">

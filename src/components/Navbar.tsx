@@ -35,7 +35,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="promo-container flex h-16 items-center justify-between gap-4 xl:h-[72px]">
         {/* Clean Brand Lockup */}
         <a
           href="#"
@@ -57,7 +57,7 @@ export function Navbar({
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Navigasi Utama" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Navigasi Utama" className="hidden items-center gap-6 md:flex xl:gap-8">
           {HOME_NAV_LINKS.map((item) => (
             <a
               key={item.id}

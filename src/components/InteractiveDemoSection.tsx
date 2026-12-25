@@ -78,7 +78,7 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
 
   return (
     <section className="bg-white py-8 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="promo-container">
         <Reveal>
           <div
             id="demo"
@@ -453,7 +453,7 @@ export function InteractiveDemoSection({ onOpenDownload }: InteractiveDemoSectio
                   <div className="mt-3 rounded-xl bg-slate-100/90 p-3 pb-4">
                     <div
                       key={`${selectedPreset.id}-${printState}`}
-                      className={`thermal-paper-edge mx-auto max-w-[244px] rounded-t-sm bg-[#FFFDF9] px-3.5 py-3 font-mono text-[11px] leading-snug text-slate-800 shadow-md ${
+                      className={`thermal-paper-edge mx-auto max-w-[244px] xl:max-w-[280px] rounded-t-sm bg-[#FFFDF9] px-3.5 py-3 font-mono text-[11px] leading-snug text-slate-800 shadow-md ${
                         printState === 'printing' || printState === 'printed'
                           ? 'animate-paper-feed'
                           : ''
